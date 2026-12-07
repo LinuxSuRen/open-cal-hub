@@ -246,7 +246,7 @@ func TestCalDAVProtocol(t *testing.T) {
 	uid1 := "dav-tzid-001"
 	objPath := fmt.Sprintf("%s%d/%s.ics", homeSet, calID, uid1)
 	start := time.Date(2026, 12, 7, 9, 0, 0, 0, time.UTC) // 上海 17:00
-	put1, err := cli.PutCalendarObject(ctx, objPath, sampleVEVENT(uid1, "带时区事件", start, true))
+	put1, err := cli.PutCalendarObject(ctx, objPath, sampleVEVENT(uid1, "带时区事件", start, true), nil)
 	if err != nil {
 		t.Fatalf("put tzid: %v", err)
 	}
@@ -258,7 +258,7 @@ func TestCalDAVProtocol(t *testing.T) {
 	uid2 := "dav-utc-002"
 	objPath2 := fmt.Sprintf("%s%d/%s.ics", homeSet, calID, uid2)
 	start2 := time.Date(2026, 12, 10, 2, 0, 0, 0, time.UTC)
-	if _, err := cli.PutCalendarObject(ctx, objPath2, sampleVEVENT(uid2, "UTC 事件", start2, false)); err != nil {
+	if _, err := cli.PutCalendarObject(ctx, objPath2, sampleVEVENT(uid2, "UTC 事件", start2, false), nil); err != nil {
 		t.Fatalf("put utc: %v", err)
 	}
 
@@ -275,7 +275,7 @@ func TestCalDAVProtocol(t *testing.T) {
 	}
 
 	// PUT 覆盖已有资源（UID 相同、改标题）→ ETag 变化
-	upd, err := cli.PutCalendarObject(ctx, objPath, sampleVEVENT(uid1, "带时区事件-改", start, true))
+	upd, err := cli.PutCalendarObject(ctx, objPath, sampleVEVENT(uid1, "带时区事件-改", start, true), nil)
 	if err != nil {
 		t.Fatalf("put update: %v", err)
 	}
@@ -317,7 +317,7 @@ func TestCalDAVProtocol(t *testing.T) {
 	}
 
 	// DELETE → 再 GET 404
-	if err := cli.RemoveAll(ctx, objPath2); err != nil {
+	if err := cli.RemoveAll(ctx, objPath2, nil); err != nil {
 		t.Fatalf("delete: %v", err)
 	}
 	if _, err := cli.GetCalendarObject(ctx, objPath2); err == nil {
