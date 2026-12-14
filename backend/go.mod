@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/alexedwards/argon2id v1.0.0
 	github.com/emersion/go-ical v0.0.0-20261112170022-46c5b53a1723
-	github.com/emersion/go-webdav v0.8.0
+	github.com/emersion/go-webdav v0.8.1
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/teambition/rrule-go v1.8.2
 	gopkg.in/yaml.v3 v3.0.1
