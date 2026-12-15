@@ -34,7 +34,7 @@ func GetCalendar(ctx context.Context, q DBTX, id int64) (*Calendar, error) {
 	row := q.QueryRowContext(ctx, `SELECT id, owner_id, name, description, color, timezone,
 		is_default, created_at, updated_at FROM calendars WHERE id = ? AND deleted_at IS NULL`, id)
 	var (
-		c               Calendar
+		c                Calendar
 		created, updated string
 	)
 	err := row.Scan(&c.ID, &c.OwnerID, &c.Name, &c.Description, &c.Color, &c.Timezone,
@@ -61,7 +61,7 @@ func ListCalendarsByOwner(ctx context.Context, q DBTX, userID int64) ([]*Calenda
 		return nil, err
 	}
 	defer rows.Close()
-	var out []*Calendar
+	out := []*Calendar{} // 空列表返回 [] 而非 null（契约 §0）
 	for rows.Next() {
 		var (
 			c                Calendar
@@ -214,11 +214,11 @@ func CanEditEvents(role string) bool { return role == RoleOwner || role == RoleE
 
 // Member 是日历共享成员。
 type Member struct {
-	UserID      int64     `json:"user_id"`
-	Username    string    `json:"username"`
-	DisplayName string    `json:"display_name"`
-	Role        string    `json:"role"`
-	CreatedAt   string    `json:"created_at"`
+	UserID      int64  `json:"user_id"`
+	Username    string `json:"username"`
+	DisplayName string `json:"display_name"`
+	Role        string `json:"role"`
+	CreatedAt   string `json:"created_at"`
 }
 
 // ListMembers 列出日历成员（owner only 调用方保证）。
@@ -230,7 +230,7 @@ func ListMembers(ctx context.Context, q DBTX, calendarID int64) ([]Member, error
 		return nil, err
 	}
 	defer rows.Close()
-	var out []Member
+	out := []Member{} // 空列表返回 [] 而非 null（契约 §0）
 	for rows.Next() {
 		var m Member
 		var created string
@@ -317,14 +317,14 @@ func SharedWithMe(ctx context.Context, q DBTX, userID int64) (map[int64]string, 
 
 // ShareLink 是公开分享链接（token 明文存储用于 URL 匹配）。
 type ShareLink struct {
-	ID         int64      `json:"id"`
-	CalendarID int64      `json:"-"`
-	Token      string     `json:"token"`
-	URL        string     `json:"url"`
-	Label      string     `json:"label"`
-	CreatedAt  string     `json:"created_at"`
-	ExpiresAt  *string    `json:"expires_at"`
-	RevokedAt  *string    `json:"revoked_at,omitempty"`
+	ID         int64   `json:"id"`
+	CalendarID int64   `json:"-"`
+	Token      string  `json:"token"`
+	URL        string  `json:"url"`
+	Label      string  `json:"label"`
+	CreatedAt  string  `json:"created_at"`
+	ExpiresAt  *string `json:"expires_at"`
+	RevokedAt  *string `json:"revoked_at,omitempty"`
 }
 
 // CreateShareLink 创建分享令牌。
@@ -361,7 +361,7 @@ func ListShareLinks(ctx context.Context, q DBTX, calendarID int64) ([]*ShareLink
 		return nil, err
 	}
 	defer rows.Close()
-	var out []*ShareLink
+	out := []*ShareLink{} // 空列表返回 [] 而非 null（契约 §0）
 	for rows.Next() {
 		var sl ShareLink
 		var exp, rev sql.NullString
