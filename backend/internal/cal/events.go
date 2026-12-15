@@ -284,7 +284,7 @@ func ExpandRange(rows []*EventRow, from, to time.Time, includeCancelled bool) []
 		}
 		g.overrides[r.RecurrenceID.Unix()] = r
 	}
-	var out []Instance
+	out := []Instance{} // 空列表也必须是 []（契约 §0：data 为数组，不可为 null）
 	for _, g := range groups {
 		if g.master == nil {
 			// 只有覆盖没有主事件（数据异常）：按独立事件输出
