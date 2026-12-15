@@ -177,7 +177,7 @@ func (s *Sessions) List(ctx context.Context, userID int64) ([]Session, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []Session
+	out := []Session{} // 空列表返回 [] 而非 null（契约 §0）
 	for rows.Next() {
 		var s Session
 		if err := rows.Scan(&s.ID, &s.UserID, &s.FamilyID, &s.UserAgent, &s.IP, &s.CreatedAt, &s.LastUsedAt, &s.ExpiresAt); err != nil {
